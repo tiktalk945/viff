@@ -66,7 +66,7 @@ func (w *Window) paintDiff(t *diffTab, r ui.Rect) {
 		r.Y++
 		r.Height--
 	}
-	if res.Image != nil {
+	if res.Image != nil && !(svgDiff(res) && t.svgSource) {
 		w.paintImageDiff(t, r)
 		return
 	}
@@ -975,6 +975,18 @@ func (w *Window) paintDiffToolbar(t *diffTab, r ui.Rect) {
 		w.after(func() { w.setDiffCollapse(!s.DiffCollapse) })
 	}
 	x += actionSize + 2
+	if svgDiff(res) {
+		tip := w.t(i18n.DiffActionShowSVGSource)
+		icon := icons.Xml
+		if t.svgSource {
+			tip = w.t(i18n.DiffActionShowSVGPreview)
+			icon = icons.Image
+		}
+		if w.action(idDiffSVGSource, x, y, icon, tip, actOpts{toggled: t.svgSource}) {
+			w.after(func() { t.svgSource = !t.svgSource })
+		}
+		x += actionSize + 2
+	}
 
 	// Right side: counts and file actions.
 	rx := right(r) - 8
@@ -1022,7 +1034,7 @@ func (w *Window) paintDiffToolbar(t *diffTab, r ui.Rect) {
 			count = w.t(i18n.DiffCountOfTotal, itoa(t.cur+1), itoa(nb))
 		}
 	}
-	if res.Notice != "" || res.Image != nil {
+	if res.Notice != "" || (res.Image != nil && !(svgDiff(res) && t.svgSource)) {
 		count = ""
 	}
 	cw2 := w.p.width(count, fontUI, regular)

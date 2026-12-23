@@ -67,6 +67,9 @@ type diffTab struct {
 	// decode again.
 	picOld, picNew       *ui.Bitmap
 	picOldErr, picNewErr string
+	// svgSource shows the XML of an SVG diff instead of the rasterized
+	// picture. Raster formats have no source view.
+	svgSource bool
 
 	// File view annotations (Git blame).
 	annotate  bool

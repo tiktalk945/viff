@@ -53,10 +53,19 @@ func decodePicture(data []byte) (*ui.Bitmap, error) {
 	if len(data) == 0 {
 		return nil, nil
 	}
+	if vapp.ImageFormat(data) == "SVG" {
+		return decodeSVG(data)
+	}
 	src, _, err := image.Decode(bytes.NewReader(data))
 	if err != nil {
 		return nil, err
 	}
+	return bitmapFromImage(src, data)
+}
+
+// bitmapFromImage turns a decoded picture into premultiplied BGRA, sampling
+// down when either side is larger than maxPictureSide.
+func bitmapFromImage(src image.Image, data []byte) (*ui.Bitmap, error) {
 	b := src.Bounds()
 	sw, sh := b.Dx(), b.Dy()
 	if sw <= 0 || sh <= 0 {

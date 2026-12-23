@@ -26,6 +26,8 @@ const (
 	DiffFoldExpand           = Key("diff.fold.expand")
 	DiffActionOpenEditor     = Key("diff.action.openEditor")
 	DiffActionJumpSource     = Key("diff.action.jumpToSource")
+	DiffActionShowSVGSource  = Key("diff.action.showSVGSource")
+	DiffActionShowSVGPreview = Key("diff.action.showSVGPreview")
 	DiffActionStageFile      = Key("diff.action.stageFile")
 	DiffActionUnstageFile    = Key("diff.action.unstageFile")
 
@@ -147,6 +149,8 @@ func init() {
 		DiffFoldExpand:           "Show %d unchanged lines",
 		DiffActionOpenEditor:     "Open in External Editor\tF4",
 		DiffActionJumpSource:     "Jump to Source",
+		DiffActionShowSVGSource:  "Show SVG Source",
+		DiffActionShowSVGPreview: "Show SVG Preview",
 		DiffActionStageFile:      "Stage File",
 		DiffActionUnstageFile:    "Unstage File",
 
@@ -266,6 +270,8 @@ func init() {
 		DiffFoldExpand:           "展开 %d 行未更改内容",
 		DiffActionOpenEditor:     "在外部编辑器中打开\tF4",
 		DiffActionJumpSource:     "跳转到源",
+		DiffActionShowSVGSource:  "显示 SVG 源码",
+		DiffActionShowSVGPreview: "显示 SVG 预览",
 		DiffActionStageFile:      "暂存文件",
 		DiffActionUnstageFile:    "取消暂存文件",
 
