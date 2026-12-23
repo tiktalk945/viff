@@ -271,12 +271,16 @@ func finishDiff(res *DiffResult) {
 	res.New = SideFrom(res.New.Title, res.New.Content)
 	o, n := res.Old.Content, res.New.Content
 	res.ModeChange = modeChange(o, n)
-	switch {
-	case o.Binary || n.Binary:
-		if img := imageDiffInfo(o, n); img != nil {
-			res.Image = img
+	if img := imageDiffInfo(o, n); img != nil {
+		res.Image = img
+		// Raster pictures are binary, so there is no text to diff. SVG is
+		// text: keep the line diff so the interface can switch to source.
+		if o.Binary || n.Binary {
 			return
 		}
+	}
+	switch {
+	case o.Binary || n.Binary:
 		res.Notice = binaryNotice(o, n)
 		return
 	case o.TooLarge || n.TooLarge:

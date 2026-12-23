@@ -126,6 +126,7 @@ var (
 	idDiffMarksBtn    = tree.ID(fDiff, "change-marks-toggle")
 	idDiffOpen        = tree.ID(fDiff, "open-file")
 	idDiffJumpSource  = tree.ID(fDiff, "jump-source")
+	idDiffSVGSource   = tree.ID(fDiff, "svg-source")
 	idDiffSettings    = tree.ID(fDiff, "settings")
 	idDiffStageFile   = tree.ID(fDiff, "stage-file")
 	idDiffScrollL     = tree.ID(fDiff, "scroll-left")

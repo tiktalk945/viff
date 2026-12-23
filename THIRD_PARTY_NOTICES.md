@@ -15,6 +15,10 @@ Viff 原创代码采用 MIT。下列组件保留各自的许可证，不由根�
 | Motty (terminal emulator, pty session) | [Apache-2.0](licenses/Motty-Apache-2.0.txt) | [t8y2/motty](https://github.com/t8y2/motty) at `fbd26b8`; see [NOTICE](licenses/Motty-NOTICE.txt) |
 | creack/pty v1.1.24          | [MIT](licenses/creack-pty-MIT.txt)                | [creack/pty](https://github.com/creack/pty)                           |
 | golang.org/x/sys v0.50.0    | [BSD-3-Clause](licenses/golang-x-sys-BSD-3-Clause.txt) | [golang/sys](https://github.com/golang/sys)                      |
+| oksvg v0.1.0                | [BSD-3-Clause](licenses/oksvg-BSD-3-Clause.txt)   | [srwiley/oksvg](https://github.com/srwiley/oksvg)                     |
+| rasterx                     | [BSD-3-Clause](licenses/rasterx-BSD-3-Clause.txt) | [srwiley/rasterx](https://github.com/srwiley/rasterx) at `78f2104`    |
+| golang.org/x/image          | [BSD-3-Clause](licenses/golang-x-image-BSD-3-Clause.txt) | [golang/image](https://github.com/golang/image)                |
+| golang.org/x/text v0.44.0   | [BSD-3-Clause](licenses/golang-x-text-BSD-3-Clause.txt) | [golang/text](https://github.com/golang/text)                    |
 
 The generated icon code in `internal/ui/icons` is derived from the attributed
 IntelliJ Platform SVGs and remains subject to their license. UI screenshots

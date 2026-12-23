@@ -48,6 +48,29 @@ func TestDecodePicture(t *testing.T) {
 	}
 }
 
+func TestDecodeSVG(t *testing.T) {
+	data := []byte(`<svg xmlns="http://www.w3.org/2000/svg" width="4" height="3" viewBox="0 0 4 3"><rect width="4" height="3" fill="#ff0000"/></svg>`)
+	b, err := decodePicture(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if b == nil {
+		t.Fatal("no bitmap")
+	}
+	if b.Width != 4 || b.Height != 3 {
+		t.Fatalf("bitmap = %dx%d, want 4x3", b.Width, b.Height)
+	}
+	if b.Pix[0] != 0 || b.Pix[1] != 0 || b.Pix[2] != 255 || b.Pix[3] != 255 {
+		t.Fatalf("first pixel = %v, want premultiplied BGRA red", b.Pix[:4])
+	}
+}
+
+func TestDecodeSVGRejectsBrokenDocument(t *testing.T) {
+	if _, err := decodePicture([]byte(`<svg width="4" height="3"><rect`)); err == nil {
+		t.Fatal("broken svg decoded without an error")
+	}
+}
+
 func TestDecodePictureRejectsGarbage(t *testing.T) {
 	if _, err := decodePicture([]byte("not a picture")); err == nil {
 		t.Fatal("garbage decoded without an error")
